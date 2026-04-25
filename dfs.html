@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>DFS Cyber Risk Scanner</title>
+
+  <link rel="stylesheet" href="dfs.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+</head>
+
+<body class="dfs-body">
+  <!-- Top Navigation Buttons -->
+  <button class="bell-btn" id="bellBtn" aria-label="How to use">
+    <img src="be.png" alt="How to use" />
+    <span>!</span>
+  </button>
+
+  <button class="top-icon-btn back-btn" onclick="goToMission()">
+    <img src="ba.png" alt="Back" />
+  </button>
+
+  <button class="top-icon-btn info-btn" onclick="openDfsInfo()">
+    <img src="bo.png" alt="DFS Info" />
+  </button>
+
+  <!-- How To Use Popup -->
+  <div class="how-popup" id="howPopup">
+    <div class="how-box">
+      <button class="close-btn" id="closePopup">x</button>
+
+      <h2>HOW TO USE</h2>
+
+      <p>1. Choose a start node.</p>
+      <p>2. Click Start Mission.</p>
+      <p>3. Watch DFS visit nodes deeply first, then backtrack.</p>
+      <p>4. Check the Top 3 highest risk nodes.</p>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="top-header">
+    <h1 id="title"></h1>
+    <p id="subtitle"></p>
+  </header>
+
+  <!-- Legend Panel -->
+  <section class="panel legend-panel">
+    <h2>LEGEND</h2>
+
+    <div class="legend-item">
+      <span class="dot not-visited"></span>
+      <p>Not Visited</p>
+    </div>
+
+    <div class="legend-item">
+      <span class="dot current"></span>
+      <p>Current Node</p>
+    </div>
+
+    <div class="legend-item">
+      <span class="dot visited"></span>
+      <p>Visited</p>
+    </div>
+
+    <div class="legend-item">
+      <span class="dot high-risk"></span>
+      <p>High Risk</p>
+    </div>
+
+    <div class="legend-item">
+      <span class="line-demo"></span>
+      <p>DFS Path</p>
+    </div>
+  </section>
+
+  <!-- Main DFS Layout -->
+  <main class="game-layout">
+    <!-- Graph Area -->
+    <section class="graph-zone">
+      <div class="graph-area">
+        <svg class="graph-lines" viewBox="0 0 1000 650" preserveAspectRatio="none">
+          <line id="edge-Firewall-Web" x1="500" y1="110" x2="500" y2="315" />
+          <line id="edge-Firewall-User" x1="500" y1="110" x2="230" y2="315" />
+          <line id="edge-Firewall-Admin" x1="500" y1="110" x2="780" y2="315" />
+
+          <line id="edge-Web-App" x1="500" y1="315" x2="345" y2="520" />
+          <line id="edge-Web-Database" x1="500" y1="315" x2="660" y2="520" />
+
+          <line id="edge-User-App" x1="230" y1="315" x2="345" y2="520" />
+          <line id="edge-Admin-Database" x1="780" y1="315" x2="660" y2="520" />
+          <line id="edge-App-Database" x1="345" y1="520" x2="660" y2="520" />
+        </svg>
+
+        <div class="node node-firewall" id="node-Firewall">
+          <div class="icon-frame">
+            <img src="fi.png" alt="Firewall" />
+          </div>
+          <div class="node-name">FIREWALL</div>
+          <div class="risk">RISK 4</div>
+        </div>
+
+        <div class="node node-web" id="node-Web">
+          <div class="icon-frame">
+            <img src="we.png" alt="Web Server" />
+          </div>
+          <div class="node-name">WEB SERVER</div>
+          <div class="risk">RISK 7</div>
+        </div>
+
+        <div class="node node-user" id="node-User">
+          <div class="icon-frame">
+            <img src="us.png" alt="User PC" />
+          </div>
+          <div class="node-name">USER PC</div>
+          <div class="risk">RISK 5</div>
+        </div>
+
+        <div class="node node-admin" id="node-Admin">
+          <div class="icon-frame">
+            <img src="ad.png" alt="Admin PC" />
+          </div>
+          <div class="node-name">ADMIN PC</div>
+          <div class="risk">RISK 6</div>
+        </div>
+
+        <div class="node node-app" id="node-App">
+          <div class="icon-frame">
+            <img src="ap.png" alt="App Server" />
+          </div>
+          <div class="node-name">APP SERVER</div>
+          <div class="risk">RISK 8</div>
+        </div>
+
+        <div class="node node-database" id="node-Database">
+          <div class="icon-frame">
+            <img src="da.png" alt="Database" />
+          </div>
+          <div class="node-name">DATABASE</div>
+          <div class="risk">RISK 9</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Side Panels -->
+    <aside class="side-panel">
+      <section class="panel">
+        <h2>CONTROL PANEL</h2>
+
+        <label for="startNode">START NODE</label>
+        <select id="startNode">
+          <option value="Firewall">Firewall</option>
+          <option value="Web">Web Server</option>
+          <option value="App">App Server</option>
+          <option value="Database">Database</option>
+          <option value="Admin">Admin PC</option>
+          <option value="User">User PC</option>
+        </select>
+
+        <button class="start-btn" id="startBtn">START MISSION</button>
+
+        <div class="small-buttons">
+          <button class="pause-btn" id="pauseBtn">PAUSE</button>
+          <button class="reset-btn" id="resetBtn">RESET</button>
+        </div>
+      </section>
+
+      <section class="panel log-panel">
+        <h2 id="logTitle">SCANNER LOG <span>(visited nodes: 0/6)</span></h2>
+        <div class="scanner-log" id="scannerLog"></div>
+      </section>
+
+      <section class="panel risk-panel">
+        <h2>TOP 3 RISK</h2>
+        <div id="topRiskList" class="top-risk-list">
+          <p class="empty-result">Run DFS to reveal results.</p>
+        </div>
+      </section>
+    </aside>
+  </main>
+
+  <!-- Mission Complete Overlay -->
+  <div class="mission-complete" id="missionComplete">
+    <div class="complete-text">MISSION COMPLETE</div>
+    <div class="confetti-layer" id="confettiLayer"></div>
+  </div>
+
+  <!-- DFS Info Popup -->
+  <div class="how-popup" id="dfsInfoPopup">
+    <div class="how-box">
+      <button class="close-btn" onclick="closeDfsInfo()">X</button>
+
+      <h2>DFS INFO</h2>
+
+      <p>
+        DFS (Depth-First Search) explores a graph by going as deep as possible first.
+      </p>
+
+      <p>
+        It uses a stack (LIFO): the last node added is visited first.
+      </p>
+
+      <p>
+        The traversal in this simulation is freeform,
+        meaning there is no fixed path. DFS follows the order of neighbors,
+        so different node orders may produce different results.
+      </p>
+
+      <p>
+        (Order and risk scores are predefined; DFS follows the order and records the risk.)
+      </p>
+
+      <p>
+        >>We know you might be curious 👾👩🏻‍💻
+      </p>
+
+      <p>
+        Q: Why does the program follow this path?
+      </p>
+
+      <p>
+        A: The path follows a predefined neighbor order set by the developer
+        to clearly demonstrate how DFS works.
+      </p>
+
+      <p>
+        In practice, the order can be changed,
+        but DFS will always follow the same rule:
+        go as deep as possible, then backtrack '_'
+      </p>
+    </div>
+  </div>
+
+  <!-- Enter Overlay -->
+  <div id="enterOverlay">
+    <p id="enterText"></p>
+  </div>
+
+  <script src="dfs.js"></script>
+</body>
+</html>
+
+

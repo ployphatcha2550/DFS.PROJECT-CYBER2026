@@ -1,0 +1,1221 @@
+/* =========================
+   GLOBAL RESET
+========================= */
+
+* {
+  box-sizing: border-box;
+}
+
+/* =========================
+   BASE PAGE
+========================= */
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: #f4fbff;
+  background:
+    linear-gradient(rgba(3, 8, 25, 0.08), rgba(3, 8, 25, 0.38)),
+    url("dfs.png") center / cover no-repeat fixed,
+    #07132d;
+  overflow-x: hidden;
+  font-family: "VT323", monospace;
+}
+
+.dfs-body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(circle at 25% 20%, rgba(255, 210, 31, 0.08), transparent 24%),
+    radial-gradient(circle at 78% 35%, rgba(120, 180, 255, 0.08), transparent 30%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.top-header {
+  height: 82px;
+  padding: 20px 34px 6px;
+  margin-top: 30px;
+}
+
+.top-header h1 {
+  margin: 0;
+  font-family: "Press Start 2P", monospace;
+  font-size: 35px;
+  line-height: 1.35;
+  text-shadow: 4px 4px 0 #071122;
+}
+
+.top-header h1 span {
+  color: white;
+}
+
+.top-header p {
+  margin: 6px 0 0;
+  font-family: "Press Start 2P", cursive;
+  font-size: 14px;
+  color: #d7e9ff;
+}
+
+/* =========================
+   TOP ICON BUTTONS
+========================= */
+
+.bell-btn {
+  position: fixed;
+  top: 20px;
+  right: 26px;
+  z-index: 30;
+  width: auto;
+  height: auto;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  cursor: pointer;
+}
+
+.bell-btn img {
+  width: 60px !important;
+  height: 40px;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+.bell-btn span {
+  position: absolute;
+  top: -13px;
+  right: -13px;
+  width: 24px;
+  height: 24px;
+  background: #ff4057;
+  border: 3px solid #071122;
+  color: #fff;
+  font-family: "Press Start 2P", monospace;
+  font-size: 11px;
+  display: grid;
+  place-items: center;
+}
+
+.top-icon-btn {
+  position: fixed;
+  top: 18px;
+  z-index: 30;
+  width: 90px;
+  height: 90px;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.top-icon-btn img {
+  height: auto;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+/* =========================
+   INFO BUTTON
+========================= */
+
+.info-btn {
+  right: 10px;
+  right: 330px;
+  transform: translateY(10px);
+}
+
+.info-btn img {
+  width: 100px;
+  transform: translateX(20px);
+  transform: translateY(-8px);
+}
+
+/* =========================
+   BACK BUTTON
+========================= */
+
+.back-btn {
+  transform: translateY(-8px);
+  right: 261px;
+}
+
+.back-btn img {
+  width: 190px;
+  transform: translateY(-10px);
+  transform: scale(00.95rem);
+}
+
+/* =========================
+   HOW BUTTON
+========================= */
+
+.bell-btn {
+  position: fixed;
+  top: 18px;
+  right: 95px;
+  z-index: 30;
+  width: 90px;
+  height: 90px;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  display: grid;
+  place-items: center;
+}
+
+.bell-btn img {
+  width: 78px;
+  height: auto;
+  image-rendering: pixelated;
+}
+
+.bell-btn span {
+  position: absolute;
+  top: 8px;
+  right: 5px;
+}
+
+.back-btn:active {
+  transform: translateY(-15px);
+}
+
+/* =========================
+   MAIN LAYOUT
+========================= */
+
+.game-layout {
+  display: grid;
+  grid-template-columns: 2fr 0.85fr;
+  gap: 10px;
+  padding: 0 24px 18px 30px;
+  min-height: calc(100vh - 82px);
+}
+
+/* =========================
+   GRAPH AREA
+========================= */
+
+.graph-zone {
+  position: relative;
+  height: 80vh;
+  min-height: 540px;
+}
+
+.graph-area {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  margin-top: 20px;
+  transform: translateY(30px);
+}
+
+/* =========================
+   GRAPH LINES
+========================= */
+
+.graph-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.graph-lines line {
+  stroke: rgba(180, 230, 255, 0.78);
+  stroke-width: 6;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 5px rgba(85, 217, 255, 0.55));
+  opacity: 0.8;
+}
+
+.graph-lines line.active-edge {
+  stroke: #ffd21f;
+  opacity: 1;
+  animation: pathGlow 0.8s ease-in-out infinite alternate;
+}
+
+@keyframes pathGlow {
+  from {
+    filter: drop-shadow(0 0 4px #fff2a6);
+  }
+
+  to {
+    filter: drop-shadow(0 0 12px #ffd21f);
+  }
+}
+
+/* =========================
+   NODES
+========================= */
+
+.node {
+  position: absolute;
+  width: 132px;
+  text-align: center;
+  transform: translate(-50%, -50%);
+  z-index: 5;
+  transition: transform 0.25s ease, filter 0.25s ease;
+}
+
+.icon-frame {
+  width: 78px;
+  height: 78px;
+  margin: 0 auto -7px;
+  border-radius: 14px;
+  border: 3px solid #d1d5db;
+  background: #ffffff;
+  display: grid;
+  place-items: center;
+  box-shadow: 4px 4px 0 #9ca3af;
+}
+
+.icon-frame img {
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+.node-name {
+  min-height: 32px;
+  padding: 7px 8px;
+  border: 3px solid #9ca3af;
+  background: #ffffff;
+  color: #071122;
+  font-size: 18px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  box-shadow: 3px 3px 0 #cbd5e1;
+}
+
+.risk {
+  display: inline-block;
+  margin-top: 5px;
+  padding: 3px 10px;
+  background: #f8fafc;
+  border: 2px solid #cbd5e1;
+  color: #0f172a;
+  font-size: 16px;
+  box-shadow: 2px 2px 0 #cbd5e1;
+}
+
+.node.current {
+  transform: translate(-50%, -50%) scale(1.1);
+  filter: drop-shadow(0 0 12px rgba(132, 255, 122, 0.8));
+}
+
+.node.current .icon-frame,
+.node.current .node-name {
+  border-color: #22c55e;
+}
+
+.node.visited .icon-frame,
+.node.visited .node-name {
+  border-color: #38bdf8;
+}
+
+.node.high .icon-frame,
+.node.high .node-name {
+  border-color: #ef4444;
+}
+
+/* =========================
+   NODE POSITIONS
+========================= */
+
+.node-firewall {
+  left: 50%;
+  top: 15%;
+}
+
+.node-web {
+  left: 50%;
+  top: 47%;
+}
+
+.node-user {
+  left: 22%;
+  top: 47%;
+}
+
+.node-admin {
+  left: 78%;
+  top: 47%;
+}
+
+.node-app {
+  left: 35%;
+  top: 82%;
+}
+
+.node-database {
+  left: 66%;
+  top: 82%;
+}
+
+/* =========================
+   SIDE PANEL
+========================= */
+
+.side-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-self: start;
+  height: 52vh;
+  overflow-y: visible;
+  transform: scale(0.87);
+  transform-origin: top right;
+  margin-left: -20px;
+  transform: translate(-70px);
+}
+
+/* =========================
+   PANELS
+========================= */
+
+.panel {
+  padding: 15px;
+  border-radius: 0;
+  background: #ffffff;
+  color: #071122;
+  border: 3px solid #9ca3af;
+  box-shadow: 5px 5px 0 #cbd5e1;
+}
+
+.panel h2 {
+  margin: 0 0 9px;
+  font-family: "Press Start 2P", monospace;
+  font-size: 11px;
+  color: #071122;
+  line-height: 1.4;
+}
+
+label {
+  display: block;
+  margin-bottom: 6px;
+  font-family: "Press Start 2P", monospace;
+  font-size: 9px;
+  color: #334155;
+}
+
+select {
+  width: 100%;
+  height: 40px;
+  padding: 0 10px;
+  margin-bottom: 10px;
+  background: #f8fafc;
+  color: #071122;
+  border: 3px solid #9ca3af;
+  font-family: "VT323", monospace;
+  font-size: 21px;
+}
+
+button {
+  font-family: "Press Start 2P", monospace;
+  cursor: pointer;
+}
+
+/* =========================
+   CONTROL BUTTONS
+========================= */
+
+.start-btn {
+  width: 100%;
+  height: 44px;
+  background: #ffd21f;
+  color: #071122;
+  font-size: 10px;
+  box-shadow: 4px 4px 0 #020817;
+  transform: scale(1.00);
+}
+
+.small-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+  margin-top: 9px;
+}
+
+.small-buttons button {
+  height: 38px;
+  color: #fff;
+  font-size: 9px;
+  box-shadow: 3px 3px 0 #c7c8cc;
+}
+
+.pause-btn {
+  background: #3b82f6;
+}
+
+.reset-btn {
+  background: #ef4444;
+}
+
+button:active {
+  transform: none;
+  box-shadow: 1px 1px 0 #020817;
+}
+
+/* =========================
+   SCANNER LOG
+========================= */
+
+.log-panel {
+  min-height: 205px;
+}
+
+.scanner-log {
+  height: 150px;
+  overflow-y: auto;
+  padding: 9px;
+  background: #f8fafc;
+  color: #071122;
+  border: 3px solid #cbd5e1;
+  font-size: 23px;
+  line-height: 1.15;
+}
+
+.log-start,
+.log-done {
+  color: #16a34a;
+}
+
+.log-visit {
+  color: #071122;
+}
+
+.log-move {
+  color: #2563eb;
+}
+
+.log-back {
+  color: #64748b;
+}
+
+.log-risk {
+  color: #dc2626;
+}
+
+/* =========================
+   TOP RISK
+========================= */
+
+.top-risk-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.risk-item {
+  display: grid;
+  grid-template-columns: 22px 32px 1fr auto;
+  align-items: center;
+  gap: 7px;
+  padding: 6px;
+  background: #f8fafc;
+  color: #071122;
+  border: 2px solid #cbd5e1;
+}
+
+.risk-item img {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+.risk-rank {
+  color: #d97706;
+  font-size: 20px;
+}
+
+.risk-name,
+.risk-score {
+  font-size: 17px;
+}
+
+.risk-score {
+  color: #dc2626;
+}
+
+.empty-result {
+  color: #64748b;
+  font-size: 19px;
+  margin: 0;
+}
+
+/* =========================
+   LEGEND
+========================= */
+
+.legend-panel {
+  transform: translateY(40px);
+  padding-bottom: 10px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 5px 0;
+}
+
+.legend-item p {
+  margin: 0;
+  font-size: 17px;
+  color: #071122;
+}
+
+.dot {
+  width: 20px;
+  height: 20px;
+  display: inline-block;
+  border: 3px solid #9ca3af;
+  background: #ffffff;
+}
+
+.dot.current {
+  border-color: #22c55e;
+}
+
+.dot.visited {
+  border-color: #38bdf8;
+}
+
+.dot.high-risk {
+  border-color: #ef4444;
+}
+
+.line-demo {
+  width: 34px;
+  height: 0;
+  border-top: 4px solid #ffd21f;
+  display: inline-block;
+}
+
+/* =========================
+   POPUPS
+========================= */
+
+.how-popup {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(1, 5, 16, 0.72);
+}
+
+.how-popup.show {
+  display: flex;
+}
+
+.how-box {
+  position: relative;
+  width: min(500px, 88vw);
+  padding: 30px;
+  background: #ffffff;
+  color: #071122;
+  border: 4px solid #9ca3af;
+  box-shadow: 7px 7px 0 #cbd5e1;
+}
+
+.how-box h2 {
+  margin-top: 0;
+  font-family: "Press Start 2P", monospace;
+  color: #071122;
+  font-size: 17px;
+}
+
+.how-box p {
+  font-size: 23px;
+  line-height: 1.25;
+}
+
+.close-btn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  border: 3px solid #071122;
+  background: #ffd21f;
+  color: #071122;
+  padding: 6px 10px;
+}
+
+/* =========================
+   TABLET RESPONSIVE
+========================= */
+
+@media (max-width: 1100px) {
+  .game-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .graph-zone {
+    height: 52vh;
+    min-height: 500px;
+  }
+
+  .graph-area {
+    height: 100%;
+  }
+}
+
+/* =========================
+   NODE ANIMATION
+========================= */
+
+.node.current {
+  animation: nodePulse 0.7s ease-in-out infinite alternate;
+}
+
+@keyframes nodePulse {
+  from {
+    filter: drop-shadow(0 0 8px #80ff7a);
+  }
+
+  to {
+    filter: drop-shadow(0 0 22px #80ff7a);
+  }
+}
+
+/* =========================
+   MISSION COMPLETE
+========================= */
+
+.mission-complete {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: none;
+  z-index: 999;
+  pointer-events: none;
+}
+
+.mission-complete.show {
+  display: grid;
+}
+
+.complete-text {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: "Press Start 2P", monospace;
+  font-size: 34px;
+  color: #39ff75;
+  text-shadow:
+    4px 4px 0 #071122,
+    0 0 14px rgba(57, 255, 117, 0.8);
+  animation: completePop 0.45s ease-out;
+}
+
+.mission-complete {
+  position: fixed;
+  inset: 0;
+  display: none;
+  place-items: center;
+  z-index: 100;
+  pointer-events: none;
+}
+
+.mission-complete.show {
+  display: grid;
+}
+
+.complete-text {
+  font-family: "Press Start 2P", monospace;
+  font-size: 34px;
+  color: #39ff75;
+  text-shadow:
+    4px 4px 0 #071122,
+    0 0 14px rgba(57, 255, 117, 0.8);
+  animation: completePop 0.45s ease-out;
+  will-change: transform;
+}
+
+@keyframes completePop {
+  from {
+    transform: translate(-50%, -50%) scale(0.7);
+    opacity: 0;
+  }
+
+  to {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+}
+
+/* =========================
+   CONFETTI
+========================= */
+
+.confetti-layer {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.confetti {
+  position: absolute;
+  top: -20px;
+  width: 8px;
+  height: 14px;
+  animation: confettiFall 1.9s linear forwards;
+}
+
+@keyframes confettiFall {
+  to {
+    transform: translateY(110vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+/* =========================
+   PIXEL GAME BUTTONS
+========================= */
+
+.start-btn,
+.pause-btn,
+.reset-btn {
+  position: relative;
+  border: 4px solid;
+  font-family: "Press Start 2P", monospace;
+  letter-spacing: 1px;
+  image-rendering: pixelated;
+  box-shadow:
+    0 4px 0,
+    4px 4px 0 rgba(0, 0, 0, 0.3);
+  transition: transform 0.1s;
+}
+
+.start-btn {
+  background: #ffd21f;
+  color: #071122;
+  border-color: #a16207;
+  box-shadow:
+    0 4px 0 #92400e,
+    4px 4px 0 rgba(0, 0, 0, 0.3);
+}
+
+.pause-btn {
+  background: #38bdf8;
+  color: #ffffff;
+  border-color: #1e40af;
+  box-shadow:
+    0 4px 0 #1d4ed8,
+    4px 4px 0 rgba(0, 0, 0, 0.3);
+}
+
+.reset-btn {
+  background: #ef4444;
+  color: #ffffff;
+  border-color: #7f1d1d;
+  box-shadow:
+    0 4px 0 #991b1b,
+    4px 4px 0 rgba(0, 0, 0, 0.3);
+}
+
+.start-btn:hover,
+.pause-btn:hover,
+.reset-btn:hover {
+  transform: translate(-1px, -1px);
+}
+
+.start-btn:active,
+.pause-btn:active,
+.reset-btn:active {
+  transform: translate(3px, 3px);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.3);
+}
+
+/* =========================
+   MODERN PIXEL CARDS
+========================= */
+
+.panel {
+  border-radius: 14px;
+  border: 2px solid #aeb7c2;
+  background: #ffffff;
+  box-shadow:
+    5px 5px 0 #6b7280,
+    0 0 0 1px rgba(255, 255, 255, 0.6) inset;
+}
+
+.panel h2 {
+  color: #111827;
+}
+
+select,
+.scanner-log,
+.risk-item {
+  border-radius: 8px;
+  border: 2px solid #cbd5e1;
+}
+
+.start-btn,
+.pause-btn,
+.reset-btn {
+  border-radius: 6px;
+}
+
+.how-box {
+  border-radius: 16px;
+  border: 2px solid #aeb7c2;
+  background: #ffffff;
+  box-shadow: 6px 6px 0 #6b7280;
+}
+
+.legend-panel {
+  position: absolute;
+  top: 95px;
+  left: 34px;
+  width: 180px;
+  padding: 8px 10px;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(2px);
+  border-radius: 12px;
+  border: 2px solid #d1d5db;
+  box-shadow: 3px 3px 0 #6b7280;
+}
+
+/* =========================
+   LOG SUMMARY
+========================= */
+
+#logTitle span {
+  color: #888;
+  font-size: 16px !important;
+  font-family: "VT323", monospace;
+  font-weight: normal;
+}
+
+.log-summary-title {
+  margin-top: 8px;
+  color: #16a34a;
+  font-weight: bold;
+}
+
+.log-summary {
+  color: #2563eb;
+  line-height: 1.3;
+  word-break: break-word;
+}
+
+.log-panel {
+  min-height: 250px;
+}
+
+.scanner-log {
+  height: 190px;
+  padding: 12px;
+  font-size: 18px;
+  line-height: 1.28;
+}
+
+#logTitle {
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+#logTitle span {
+  font-size: 0.9em;
+}
+
+.log-summary {
+  font-size: 17px;
+  line-height: 1.35;
+  word-break: normal;
+}
+
+/* =========================
+   ENTER OVERLAY
+========================= */
+
+#enterOverlay {
+  position: fixed;
+  inset: 0;
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  opacity: 1;
+  transition: opacity 0.4s ease;
+}
+
+#enterOverlay.fade-out {
+  opacity: 0;
+  pointer-events: none;
+}
+
+#enterText {
+  font-family: "VT323", monospace;
+  font-size: clamp(32px, 5vw, 60px);
+  color: #62e9ff;
+  letter-spacing: 2px;
+  text-shadow: 0 0 10px #62e9ff;
+}
+
+#enterText::after {
+  content: "_";
+  margin-left: 6px;
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  0%,
+  50%,
+  100% {
+    opacity: 1;
+  }
+
+  25%,
+  75% {
+    opacity: 0;
+  }
+}
+
+/* =========================
+   MOBILE RESPONSIVE
+========================= */
+
+@media (max-width: 768px) {
+  .top-header {
+    margin-top: 80px;
+    height: auto;
+    padding: 12px 16px 4px;
+  }
+
+  .top-header h1 {
+    font-size: 18px;
+    line-height: 1.5;
+  }
+
+  .top-header p {
+    font-size: 9px;
+    line-height: 1.4;
+  }
+
+  .top-icon-btn {
+    top: 10px;
+    width: 62px;
+    height: 62px;
+  }
+
+  .info-btn {
+    right: 220px;
+    transform: none;
+  }
+
+  .info-btn img {
+    width: 64px;
+  }
+
+  .back-btn {
+    right: 115px;
+    transform: none;
+  }
+
+  .back-btn img {
+    width: 125px;
+  }
+
+  .bell-btn {
+    top: 8px;
+    right: 18px;
+    width: 62px;
+    height: 62px;
+  }
+
+  .bell-btn img {
+    width: 54px;
+  }
+
+  .game-layout {
+    grid-template-columns: 1fr;
+    padding: 0 14px 20px;
+    gap: 14px;
+  }
+
+  .legend-panel {
+    position: static;
+    width: 100%;
+    margin: 10px 0 8px;
+    transform: none;
+    padding: 10px 12px;
+  }
+
+  .legend-item p {
+    font-size: 14px;
+  }
+
+  .dot {
+    width: 16px;
+    height: 16px;
+  }
+
+  .graph-zone {
+    height: 430px;
+    min-height: 430px;
+  }
+
+  .graph-area {
+    transform: none;
+    margin-top: 0;
+  }
+
+  .node {
+    width: 82px;
+  }
+
+  .icon-frame {
+    width: 52px;
+    height: 52px;
+  }
+
+  .icon-frame img {
+    width: 34px;
+    height: 34px;
+  }
+
+  .node-name {
+    font-size: 11px;
+    padding: 4px 5px;
+  }
+
+  .risk {
+    font-size: 11px;
+    padding: 2px 6px;
+  }
+
+  .side-panel {
+    transform: none !important;
+    margin-left: 0;
+    height: auto;
+    width: 100%;
+  }
+
+  .panel {
+    width: 100%;
+  }
+
+  .scanner-log {
+    height: 150px;
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 768px) {
+  .top-header {
+    margin-top: 10px;
+    position: relative;
+    padding-top: 60px;
+  }
+
+  .top-icon-btn,
+  .bell-btn {
+    position: absolute;
+    top: 10px;
+  }
+
+  .info-btn {
+    right: 158px;
+    top: 20px;
+  }
+
+  .back-btn {
+    right: 119px;
+  }
+
+  .bell-btn {
+    right: 15px;
+  }
+
+  .graph-zone {
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .legend-panel {
+    width: 95%;
+    margin: 20px auto 0;
+  }
+}
+
+@media (max-width: 768px) {
+  #dfsInfoPopup .how-box {
+    width: 88vw;
+    max-height: 78vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 24px 20px;
+  }
+}
+
+/* =========================
+   IPAD 11 FIX
+========================= */
+
+@media (min-width: 769px) and (max-width: 1200px) {
+  .top-header h1 {
+    font-size: 28px;
+  }
+
+  .info-btn {
+    right: 300px;
+  }
+
+  .back-btn {
+    right: 215px;
+  }
+
+  .bell-btn {
+    right: 55px;
+  }
+}
+
+/* =========================
+   IPAD 11 SIDE PANEL FIT
+========================= */
+
+@media (min-width: 769px) and (max-width: 1200px) {
+  .side-panel {
+    transform: translate(-55px) scale(0.82);
+    transform-origin: top right;
+    gap: 8px;
+  }
+
+  .panel {
+    padding: 12px;
+  }
+
+  .log-panel {
+    min-height: 215px;
+  }
+
+  .scanner-log {
+    height: 155px;
+    font-size: 16px;
+  }
+
+  .risk-item {
+    padding: 5px;
+  }
+}

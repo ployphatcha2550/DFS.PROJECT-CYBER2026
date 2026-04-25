@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Mission Start</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Orbitron:wght@400;500;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <!-- Mission Page -->
+  <section class="mission-page mission-page-upgraded">
+    <div class="mission-overlay"></div>
+
+    <div class="mission-shell">
+      <!-- Mission Information -->
+      <div class="mission-side-info">
+        <p class="section-label">CASE FILE ACTIVATED</p>
+
+        <h1 class="mission-title">INCOMING MISSION</h1>
+
+        <p class="mission-desc">
+          The system has detected suspicious activity. Review the case file,
+          follow the trace, and prepare to begin the investigation.
+        </p>
+
+        <div class="mission-hints">
+          <span>Mission Alert</span>
+          <span>System Trace</span>
+          <span>Deep Search</span>
+        </div>
+      </div>
+
+      <!-- Mission Terminal -->
+      <div class="computer-wrap">
+        <div class="computer-frame">
+          <div class="computer-topbar">
+            <span class="topbar-dot red"></span>
+            <span class="topbar-dot yellow"></span>
+            <span class="topbar-dot green"></span>
+            <span class="topbar-title">mission_terminal.exe</span>
+          </div>
+
+          <div class="computer-screen">
+            <div class="screen-grid"></div>
+
+            <div class="screen-content">
+              <p class="terminal-line terminal-status">[ SYSTEM ONLINE ]</p>
+              <p class="terminal-line terminal-status">[ ACCESSING CASE FILE... ]</p>
+
+              <h2 class="terminal-heading">MISSION BRIEF</h2>
+
+              <div class="typed-box">
+                <p id="typed-text"></p>
+                <span class="cursor">|</span>
+              </div>
+
+              <div class="terminal-info">
+                <p><span>CASE ID:</span> DFS-0422</p>
+                <p><span>STATUS:</span> UNRESOLVED</p>
+                <p><span>MODE:</span> INVESTIGATION</p>
+              </div>
+
+              <div class="card-buttons mission-terminal-buttons">
+                <a href="dfs.html" class="main-btn">ACCEPT MISSION</a>
+                <a href="index.html" class="sub-btn">BACK</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="computer-base"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mission Typing Script -->
+  <script>
+    const message = `Agent,\n\nUnauthorized access activity has been detected in the network.\nYour objective is to trace the path, inspect each connected node, and identify the original source of the breach.\n\nProceed carefully.\nGo deeper.`;
+
+    const typedText = document.getElementById("typed-text");
+    let i = 0;
+
+    function typeMissionText() {
+      if (i < message.length) {
+        const char = message.charAt(i);
+
+        if (char === "\n") {
+          typedText.innerHTML += "<br>";
+        } else {
+          typedText.innerHTML += char;
+        }
+
+        i++;
+        setTimeout(typeMissionText, 28);
+      }
+    }
+
+    window.addEventListener("load", typeMissionText);
+  </script>
+</body>
+</html>

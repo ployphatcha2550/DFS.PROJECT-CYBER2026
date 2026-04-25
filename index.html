@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Cyber Investigation Intro</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Orbitron:wght@400;500;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <!-- Team Button -->
+  <img
+    src="ca.png"
+    id="teamBtn"
+    class="team-btn"
+    alt="Our Team"
+  />
+
+  <!-- Team Popup -->
+  <div class="team-popup" id="teamPopup">
+    <div class="team-box">
+      <button class="team-close" id="teamClose">X</button>
+
+      <h2>OUR TEAM - 3P COMPANY</h2>
+
+      <div class="team-cards">
+        <div class="team-card">
+          <img src="p1.PNG" alt="Member 1" />
+          <p>@PEEM</p>
+        </div>
+
+        <div class="team-card">
+          <img src="p2.PNG" alt="Member 2" />
+          <p>@PLOY</p>
+        </div>
+
+        <div class="team-card">
+          <img src="p3.PNG" alt="Member 3" />
+          <p>@PATT</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Intro Page -->
+  <section class="intro-page">
+    <div class="intro-overlay"></div>
+
+    <div class="intro-content">
+      <p class="intro-tag">SYSTEM ACCESS</p>
+
+      <h1 class="intro-title">
+        DFS <br />
+        SIMULATOR
+      </h1>
+
+      <p class="intro-desc">
+        Enter the system and investigate a suspicious cyber path.
+        Go deeper, trace every connection, and uncover the source.
+      </p>
+
+      <a href="mission.html" class="main-btn">START CASE</a>
+    </div>
+  </section>
+
+  <!-- Team Popup Script -->
+  <script>
+    const teamBtn = document.getElementById("teamBtn");
+    const teamPopup = document.getElementById("teamPopup");
+    const teamClose = document.getElementById("teamClose");
+
+    teamBtn.onclick = () => {
+      teamPopup.classList.add("show");
+    };
+
+    teamClose.onclick = () => {
+      teamPopup.classList.remove("show");
+    };
+
+    teamPopup.onclick = (event) => {
+      if (event.target === teamPopup) {
+        teamPopup.classList.remove("show");
+      }
+    };
+  </script>
+</body>
+</html>
